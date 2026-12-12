@@ -4,11 +4,12 @@
    mobile nav · WhatsApp / call config · contact form
    ============================================================ */
 
-/* ⚠️ IMPORTANT — Replace with your real contact numbers: */
+/* Contact numbers — change them here and every call button,
+   WhatsApp link and the contact form update automatically. */
 const AK_CONFIG = {
-  phoneDisplay: "+212 6 XX XX XX XX",
-  phoneTel: "+212600000000",
-  whatsapp: "212600000000"          // country code + number, digits only
+  phoneDisplay: "+212 640 322 900",
+  phoneTel: "+212640322900",
+  whatsapp: "212640322900"          // country code + number, digits only
 };
 
 /* ---------------- Language ---------------- */
@@ -190,10 +191,43 @@ function initContactForm(){
   const sel = document.getElementById('f-service');
   sel.addEventListener('change', () => sel.dataset.picked = sel.value);
 
+  // Remove any previous error styling when the user starts typing
+  form.querySelectorAll('input,textarea').forEach(el => {
+    el.addEventListener('input', () => el.classList.remove('ak-invalid'));
+  });
+
   form.addEventListener('submit', e => {
     e.preventDefault();
     const v = id => (document.getElementById(id).value || '').trim();
     const lang = akLang();
+
+    // --- Validation: name, phone and message are required ---
+    form.querySelectorAll('.ak-invalid').forEach(el => el.classList.remove('ak-invalid'));
+    const missing = [];
+    const requiredChecks = [
+      ['f-name', v('f-name')],
+      ['f-phone', v('f-phone')],
+      ['f-message', v('f-message')]
+    ];
+    requiredChecks.forEach(([id, val]) => {
+      if (!val) {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('ak-invalid');
+        missing.push(id);
+      }
+    });
+    // Basic phone sanity check: at least 6 digits
+    const phoneDigits = v('f-phone').replace(/\D/g, '');
+    const phoneField = document.getElementById('f-phone');
+    if (v('f-phone') && phoneDigits.length < 6) {
+      if (phoneField) phoneField.classList.add('ak-invalid');
+      if (missing.indexOf('f-phone') === -1) missing.push('f-phone');
+    }
+    if (missing.length) {
+      const first = document.getElementById(missing[0]);
+      if (first) first.focus();
+      return;
+    }
     let msg;
     if (lang === 'ar') {
       msg = 'مرحباً AUTOKEY،\n\nالاسم: ' + v('f-name') +
@@ -219,9 +253,17 @@ function initContactForm(){
 function renderReviews(){
   const wrap = document.getElementById('reviews-grid');
   if (!wrap) return;
+  const reviews = window.AK_DATA.reviews || [];
+  // Hide the whole section when there are no (real) reviews yet
+  const section = wrap.closest('.section') || wrap;
+  if (reviews.length === 0) {
+    section.style.display = 'none';
+    return;
+  }
+  section.style.display = '';
   const lang = akLang();
   wrap.innerHTML = '';
-  window.AK_DATA.reviews.forEach(r => {
+  reviews.forEach(r => {
     const text = lang === 'ar' ? r.text_ar : r.text_en;
     const card = document.createElement('div');
     card.className = 'card review-card reveal visible';

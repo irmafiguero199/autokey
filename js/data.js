@@ -2,9 +2,11 @@
    AUTOKEY — data.js
    Vehicle database + customer reviews.
    ----------------------------------------------------------
-   ⚠️ REVIEWS: the 3 entries below are SAMPLE placeholders.
-   Replace them with real customer reviews (keep sample:false
-   or remove the flag). Do not publish invented testimonials.
+   ⚠️ REVIEWS: intentionally EMPTY until you have real customer
+   feedback. Add a real review only after a customer actually
+   said it — publishing invented testimonials is misleading.
+   Format: { name, location, text_en, text_ar }
+   The reviews section hides itself automatically while empty.
    ============================================================ */
 window.AK_DATA = {
   vehicles: {
@@ -43,25 +45,13 @@ window.AK_DATA = {
   },
   yearMin: 2000,
   yearMax: 2026,
-  /* ---- Sample reviews — REPLACE with real customer feedback ---- */
-  reviews: [
-    {
-      name: "Customer — Salé", location: "Salé",
-      text_en: "Lost my only key at the mall. They came to me, cut and programmed a new one in under an hour. Excellent service.",
-      text_ar: "فقدت مفتاحي الوحيد في المركز التجاري. جاؤوا إلي، قصوا وبرمجوا مفتاحاً جديداً في أقل من ساعة. خدمة ممتازة.",
-      sample: true
-    },
-    {
-      name: "Customer — Rabat", location: "Rabat",
-      text_en: "Smart key programmed at my office. Professional, fast and the price was agreed before they started. Highly recommended.",
-      text_ar: "تمت برمجة المفتاح الذكي في مكتبي. عمل احترافي وسريع والسعر اتفقنا عليه قبل البدء. أنصح بهم بشدة.",
-      sample: true
-    },
-    {
-      name: "Customer — Temara", location: "Temara",
-      text_en: "They made me a spare key for my Dacia at home. Honest advice, careful work — will use them again.",
-      text_ar: "جهزوا لي مفتاحاً احتياطياً لداسيا الخاصة بي في المنزل. نصيحة صادقة وعمل متقن — سأتعامل معهم مجدداً.",
-      sample: true
-    }
-  ]
+  /* ---- Real reviews only. Empty = section hidden. ----
+     Example of a real entry:
+     {
+       name: "Youssef B.", location: "Salé",
+       text_en: "Came to my house and programmed a new key in 40 minutes.",
+       text_ar: "جا للمنزل وبرمج لي مفتاح جديد في 40 دقيقة."
+     }
+  */
+  reviews: []
 };

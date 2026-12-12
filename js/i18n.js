@@ -129,7 +129,7 @@ en: {
   f_service:"Service Needed", f_message:"Your Message", f_send:"Send via WhatsApp",
   f_note:"Submitting opens WhatsApp with your message ready to send — no data is stored on this website.",
   f_success:"Your message is ready in WhatsApp — just press send and we'll get back to you shortly.",
-  ph_name:"e.g. Youssef El Amrani", ph_phone:"+212 6 XX XX XX XX",
+  ph_name:"e.g. Youssef El Amrani", ph_phone:"e.g. 06 12 34 56 78",
   ph_vehicle:"e.g. Dacia Duster 2020", ph_message:"Describe your key problem…",
   svc_select:"Select a service",
   /* misc */
@@ -247,7 +247,7 @@ ar: {
   f_service:"الخدمة المطلوبة", f_message:"رسالتك", f_send:"أرسل عبر واتساب",
   f_note:"الإرسال يفتح واتساب برسالتك جاهزة — لا يتم تخزين أي بيانات على هذا الموقع.",
   f_success:"رسالتك جاهزة في واتساب — اضغط إرسال وسنرد عليك قريباً.",
-  ph_name:"مثال: يوسف العمراني", ph_phone:"+212 6 XX XX XX XX",
+  ph_name:"مثال: يوسف العمراني", ph_phone:"مثال: 06 12 34 56 78",
   ph_vehicle:"مثال: داسيا داستر 2020", ph_message:"صف مشكلة المفتاح…",
   svc_select:"اختر الخدمة",
   page_home:"الرئيسية", map_aria:"خريطة منطقة الخدمة",
